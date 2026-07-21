@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dictabird
 
-## Getting Started
+A **Granola.ai-style** AI meeting notepad you can run locally.
 
-First, run the development server:
+No meeting bots. Capture from your mic, jot sparse notes, then enhance them with AI.
+
+## How Granola works (what we clone)
+
+| Granola behavior | Dictabird |
+| --- | --- |
+| Device audio, not a call bot | Browser **microphone** transcription (Web Speech API) |
+| Live scratchpad | Full notepad while listening |
+| Enhance notes = notes + transcript | **Enhance notes** via xAI Grok |
+| Templates (1:1, standup, …) | Same idea — Auto, 1:1, Stand-up, Interview, Sales, Retro |
+| Chat about a meeting | **Ask** panel |
+| Post-meeting admin | Action list, follow-up email, project plan |
+| Private by default | Everything stored in **localStorage** on your machine |
+
+**Not cloned (yet):** calendar sync / pre-meeting briefs, true system-audio loopback (desktop app), mobile apps, sharing links, folder analytics.
+
+> **Mic tip:** Web Speech hears *your* microphone. For remote speakers in Zoom/Meet, either (a) use speakers so the mic picks them up, (b) paste a transcript, or (c) use headphones + a system audio tool. Granola’s desktop app does OS-level capture; browsers are more limited.
+
+## Quick start
 
 ```bash
+cd dictabird   # or wherever you cloned this repo
+cp .env.local.example .env.local
+# Edit .env.local and set XAI_API_KEY from https://console.x.ai
+
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **New meeting**
+2. Click **Transcribe** (allow mic) — type notes while you talk
+3. **Enhance notes** — AI merges scratchpad + transcript
+4. Use **List actions** / **Follow-up email** / **Ask** as needed
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- Next.js (App Router) + TypeScript + Tailwind
+- [xAI / SpaceXAI](https://docs.x.ai) (`XAI_API_KEY`, model `grok-4.5`)
+- Browser Speech Recognition for live transcript
+- Local-only persistence (`localStorage`)
 
-To learn more about Next.js, take a look at the following resources:
+## Privacy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Notes and transcripts never leave your browser except when you call **Enhance / Chat / Actions**, which send text to the xAI API.
+- Audio is not uploaded; only live speech-to-text runs in the browser (vendor STT may apply depending on browser).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — for personal use. Not affiliated with Granola.
